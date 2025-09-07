@@ -1,0 +1,427 @@
+{
+  "address": "13zYYesHeHABP7yv48i3L5V3aiEnuNU3csDE3YHQe81J",
+  "metadata": {
+    "name": "gofundme_program",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "create_go_fund_me",
+      "docs": [
+        "Creates a new GoFundMe campaign",
+        "One campaign per wallet address"
+      ],
+      "discriminator": [
+        113,
+        209,
+        95,
+        5,
+        251,
+        140,
+        236,
+        55
+      ],
+      "accounts": [
+        {
+          "name": "go_fund_me",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  111,
+                  95,
+                  102,
+                  117,
+                  110,
+                  100,
+                  95,
+                  109,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "creator"
+              }
+            ]
+          }
+        },
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "target_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "donate",
+      "docs": [
+        "Donates SOL to a GoFundMe campaign",
+        "Prevents overfunding and returns excess SOL"
+      ],
+      "discriminator": [
+        121,
+        186,
+        218,
+        211,
+        73,
+        70,
+        196,
+        180
+      ],
+      "accounts": [
+        {
+          "name": "go_fund_me",
+          "writable": true
+        },
+        {
+          "name": "donor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_go_fund_me",
+      "docs": [
+        "Updates GoFundMe campaign details (only creator can update)"
+      ],
+      "discriminator": [
+        32,
+        143,
+        72,
+        49,
+        9,
+        66,
+        155,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "go_fund_me",
+          "writable": true
+        },
+        {
+          "name": "creator",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "withdraw",
+      "docs": [
+        "Withdraws funds from a completed GoFundMe campaign",
+        "Only the creator can withdraw"
+      ],
+      "discriminator": [
+        183,
+        18,
+        70,
+        156,
+        148,
+        109,
+        161,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "go_fund_me",
+          "writable": true
+        },
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "GoFundMe",
+      "discriminator": [
+        77,
+        164,
+        92,
+        161,
+        104,
+        222,
+        252,
+        219
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "DonationMade",
+      "discriminator": [
+        181,
+        70,
+        105,
+        197,
+        198,
+        205,
+        198,
+        197
+      ]
+    },
+    {
+      "name": "ExcessReturned",
+      "discriminator": [
+        196,
+        30,
+        243,
+        141,
+        45,
+        24,
+        187,
+        125
+      ]
+    },
+    {
+      "name": "FundsWithdrawn",
+      "discriminator": [
+        56,
+        130,
+        230,
+        154,
+        35,
+        92,
+        11,
+        118
+      ]
+    },
+    {
+      "name": "GoFundMeCreated",
+      "discriminator": [
+        82,
+        168,
+        249,
+        50,
+        242,
+        58,
+        149,
+        166
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NameTooLong",
+      "msg": "Name is too long. Maximum 50 characters allowed."
+    },
+    {
+      "code": 6001,
+      "name": "DescriptionTooLong",
+      "msg": "Description is too long. Maximum 400 characters allowed."
+    },
+    {
+      "code": 6002,
+      "name": "InvalidTargetAmount",
+      "msg": "Invalid target amount. Must be greater than 0."
+    },
+    {
+      "code": 6003,
+      "name": "InvalidDonationAmount",
+      "msg": "Invalid donation amount. Must be greater than 0."
+    },
+    {
+      "code": 6004,
+      "name": "CampaignCompleted",
+      "msg": "Campaign is already completed."
+    },
+    {
+      "code": 6005,
+      "name": "CampaignNotCompleted",
+      "msg": "Campaign is not completed yet."
+    },
+    {
+      "code": 6006,
+      "name": "NoFundsToWithdraw",
+      "msg": "No funds available to withdraw."
+    }
+  ],
+  "types": [
+    {
+      "name": "DonationMade",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "donor",
+            "type": "pubkey"
+          },
+          {
+            "name": "go_fund_me",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExcessReturned",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "donor",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FundsWithdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "go_fund_me",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GoFundMe",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "target_amount",
+            "type": "u64"
+          },
+          {
+            "name": "raised_amount",
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "is_completed",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GoFundMeCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "target_amount",
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}

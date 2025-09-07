@@ -1,0 +1,22 @@
+[toolchain]
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+gofundme_program = "13zYYesHeHABP7yv48i3L5V3aiEnuNU3csDE3YHQe81J"
+
+[programs.devnet]
+gofundme_program = "13zYYesHeHABP7yv48i3L5V3aiEnuNU3csDE3YHQe81J"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "devnet"
+wallet = "/home/sleepy/wallet/keypair1.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
