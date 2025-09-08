@@ -1,6 +1,6 @@
 # GoFundMe Solana - Decentralized Crowdfunding Platform
 
-**Deployed Frontend URL:** [Deploy to Vercel and add URL here]
+**Deployed Frontend URL:** https://schoolfe-drab.vercel.app/
 
 **Solana Program ID:** `13zYYesHeHABP7yv48i3L5V3aiEnuNU3csDE3YHQe81J`
 
